@@ -273,7 +273,7 @@
 
   // ---------------------------------------------------------------- idle sign-out
   let idleTimer;
-  function resetIdle() { clearTimeout(idleTimer); if (!state.session) return; idleTimer = setTimeout(async () => { await state.sb.auth.signOut(); toast(t('idleOut'), 'err'); }, CFG.idleMinutes * 60000); }
+  function resetIdle() { clearTimeout(idleTimer); if (!state.session) return; idleTimer = setTimeout(async () => { await state.sb.auth.signOut({ scope: 'local' }); toast(t('idleOut'), 'err'); }, CFG.idleMinutes * 60000); }
   ['click', 'keydown', 'touchstart', 'scroll'].forEach((e) => window.addEventListener(e, debounce(resetIdle, 1000), { passive: true }));
 
   // ---------------------------------------------------------------- navigation
@@ -418,7 +418,7 @@
         state.mfa = null; await loadData(); render();
       } catch (x) { busy(btn, false); toast(t('badCode'), 'err'); $('#mfaCode').value = ''; }
     });
-    $('#mfaOut').addEventListener('click', () => state.sb.auth.signOut());
+    $('#mfaOut').addEventListener('click', () => state.sb.auth.signOut({ scope: 'local' }));
   }
   function passCard() {
     return `<h2>${t('setPassTitle')}</h2><p class="sub">${t('setPassSub')}</p>
@@ -467,7 +467,7 @@
     $$('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
     $$('[data-lang]').forEach((b) => b.addEventListener('click', toggleLang));
     $('[data-refresh]')?.addEventListener('click', async (e) => { const b = e.currentTarget; b.classList.add('spin'); await refresh(); toast(t('refresh')); });
-    $('[data-signout]')?.addEventListener('click', () => state.sb.auth.signOut());
+    $('[data-signout]')?.addEventListener('click', () => state.sb.auth.signOut({ scope: 'local' }));
     $('[data-sheet]')?.addEventListener('click', openSheet);
     bindPage();
   }
@@ -480,7 +480,7 @@
     o.addEventListener('click', (e) => { if (e.target === o) closeModal(); });
     document.body.appendChild(o);
     $$('#sheet [data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
-    $('#sheet [data-signout]').addEventListener('click', () => { closeModal(); state.sb.auth.signOut(); });
+    $('#sheet [data-signout]').addEventListener('click', () => { closeModal(); state.sb.auth.signOut({ scope: 'local' }); });
   }
 
   // ---------------------------------------------------------------- pages
@@ -904,7 +904,7 @@
       $('#changePass')?.addEventListener('click', () => { state.passMode = 'change'; render(); });
       $('#langSet')?.addEventListener('change', (e) => { state.lang = e.target.value; render(); });
       $('#installBtn')?.addEventListener('click', installApp);
-      $('#accSignOut')?.addEventListener('click', () => state.sb.auth.signOut());
+      $('#accSignOut')?.addEventListener('click', () => state.sb.auth.signOut({ scope: 'local' }));
       $('#waBtn')?.addEventListener('click', () => whatsapp(AR() ? 'مرحبًا، أتواصل معكم من بوابة العملاء' : 'Hello, I am contacting you from the client portal'));
     });
     return head(t('account'), t('accountSub')) + `<div class="grid g2">
