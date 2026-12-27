@@ -2,7 +2,7 @@
 <html dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
-<script id="fd-lang-router">(function(){try{var q=location.search,isAr=/\/ar\//.test(location.pathname);if(/[?&]fdbuild=1/.test(q))return;var f=location.pathname.split('/').pop()||'index.html';if(!isAr&&localStorage.getItem('fd_lang')==='ar'){location.replace('ar/'+f+location.hash);return;}localStorage.setItem('fd_lang',isAr?'ar':'en');document.documentElement.lang=isAr?'ar':'en';document.documentElement.dir=isAr?'rtl':'ltr';}catch(e){}})();</script>
+<script id="fd-lang-router">(function(){try{var q=location.search,isAr=/\/ar\//.test(location.pathname);if(/[?&]fdbuild=1/.test(q))return;var f=location.pathname.split('/').pop()||'index.html';if(!isAr){var s=localStorage.getItem('fd_lang'),n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(s==='ar'||(s===null&&n.indexOf('ar')===0)){location.replace('ar/'+f+location.hash);return;}}localStorage.setItem('fd_lang',isAr?'ar':'en');document.documentElement.lang=isAr?'ar':'en';document.documentElement.dir=isAr?'rtl':'ltr';}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Deliverables | Future Dimensions</title>
 <meta name="description" content="Practical consulting deliverables designed for executive decisions and implementation."/>
