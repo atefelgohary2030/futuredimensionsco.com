@@ -1,0 +1,120 @@
+/* Future Dimensions — shared site chrome (header, mobile menu, footer)
+   Loaded on every page after the page's own styles. */
+html[lang="en"] .ar-only{display:none!important}
+html[lang="ar"] .en-only{display:none!important}
+body{overflow-x:clip}
+.fd-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* ---------- Header ---------- */
+.fdh{position:sticky;top:0;z-index:1000;background:rgba(11,19,34,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.22);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Kufi Arabic","Noto Sans Arabic",sans-serif}
+.fdh *{box-sizing:border-box}
+.fdh-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.fdh-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex-shrink:0}
+.fdh-logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,rgba(0,0,0,.92),rgba(0,0,0,.62));border:1px solid rgba(212,175,55,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.fdh-logo img{width:42px;height:42px;object-fit:contain}
+.fdh-name{display:flex;flex-direction:column;line-height:1.15}
+.fdh-name b{font-weight:900;font-size:14px;letter-spacing:.5px;color:rgba(255,255,255,.94)}
+.fdh-name small{font-weight:700;font-size:10.5px;letter-spacing:.3px;color:rgba(255,255,255,.66)}
+html[lang="ar"] .fdh-name b{letter-spacing:0;font-size:15px}
+html[lang="ar"] .fdh-name small{letter-spacing:0;font-size:11.5px}
+.fdh-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.fdh-nav>a,.fdh-dd>button{color:rgba(255,255,255,.84);text-decoration:none;font-weight:800;font-size:13.5px;padding:8px 11px;border-radius:11px;border:1px solid transparent;background:none;cursor:pointer;font-family:inherit;white-space:nowrap;line-height:1.2}
+.fdh-nav>a:hover,.fdh-dd>button:hover,.fdh-dd:focus-within>button{background:rgba(255,255,255,.06);color:#fff}
+.fdh-nav>a.active,.fdh-dd.active>button{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.26);color:#fff}
+.fdh-dd{position:relative}
+.fdh-menu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:280px;background:rgba(11,19,34,.97);border:1px solid rgba(212,175,55,.25);border-radius:14px;box-shadow:0 18px 45px rgba(0,0,0,.45);padding:8px;display:none;z-index:1001}
+.fdh-dd:hover .fdh-menu,.fdh-dd:focus-within .fdh-menu,.fdh-dd.open .fdh-menu{display:block}
+.fdh-menu a{display:block;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.88);text-decoration:none;font-weight:750;font-size:13.5px}
+.fdh-menu a:hover{background:rgba(212,175,55,.12);color:#fff}
+.fdh-menu a small{display:block;font-weight:600;font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.fdh-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.fdh-lang{background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);padding:8px 13px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.fdh-lang:hover{border-color:rgba(212,175,55,.5)}
+.fdh-cta{background:linear-gradient(135deg,#F1D77A,#D4AF37,#B8962E);color:#0b1322!important;text-decoration:none;padding:9px 15px;border-radius:12px;font-weight:900;font-size:13.5px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.fdh-cta:hover{filter:brightness(1.05)}
+.fdh-burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:19px;cursor:pointer;align-items:center;justify-content:center}
+/* Mobile drawer */
+.fdh-drawer{display:none;border-top:1px solid rgba(212,175,55,.18);background:rgba(8,14,26,.98);max-height:calc(100vh - 70px);overflow-y:auto}
+.fdh.open .fdh-drawer{display:block}
+.fdh-drawer nav{max-width:1180px;margin:0 auto;padding:10px 18px 18px;display:flex;flex-direction:column;gap:2px}
+.fdh-drawer a{color:rgba(255,255,255,.9);text-decoration:none;font-weight:800;font-size:15px;padding:12px 10px;border-radius:10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.fdh-drawer a.sub{font-weight:650;font-size:14px;color:rgba(255,255,255,.72);padding-inline-start:26px}
+.fdh-drawer a.active{color:#F1D77A}
+.fdh-drawer .fdh-drow{display:flex;gap:10px;margin-top:12px}
+.fdh-drawer .fdh-drow>*{flex:1;text-align:center}
+@media (max-width:1180px){.fdh-nav>a,.fdh-dd>button{padding:8px 8px;font-size:13px}}
+@media (max-width:1060px){.fdh-nav{display:none}.fdh-burger{display:inline-flex}}
+@media (max-width:560px){.fdh-actions .fdh-cta,.fdh-actions .fdh-lang{display:none}.fdh-name small{font-size:9.5px}.fdh-in{padding:10px 14px}}
+
+/* ---------- Footer ---------- */
+.fdf{background:linear-gradient(180deg,#070d18,#050a13);border-top:1px solid rgba(212,175,55,.22);color:rgba(238,243,255,.78);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;margin-top:40px}
+.fdf *{box-sizing:border-box}
+.fdf-in{max-width:1180px;margin:0 auto;padding:48px 18px 22px}
+.fdf-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:34px}
+.fdf h4{margin:0 0 14px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#D4AF37;font-weight:900}
+html[lang="ar"] .fdf h4{letter-spacing:0;font-size:15px}
+.fdf-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;text-decoration:none}
+.fdf-brand .fdh-logo{width:48px;height:48px}
+.fdf-brand b{display:block;color:#fff;font-weight:900;font-size:15px;letter-spacing:.4px}
+.fdf-brand small{display:block;color:rgba(255,255,255,.6);font-weight:700;font-size:11px}
+.fdf p{margin:0 0 12px;line-height:1.8;font-size:13.5px}
+.fdf-slogan{color:#F1D77A;font-weight:800;font-size:13.5px}
+.fdf ul{list-style:none;margin:0;padding:0}
+.fdf li{margin:0 0 9px;font-size:13.5px;line-height:1.6}
+.fdf a{color:rgba(238,243,255,.82);text-decoration:none}
+.fdf a:hover{color:#F1D77A}
+.fdf-contact li{display:flex;gap:10px;align-items:flex-start}
+.fdf-contact .ic{flex:0 0 18px;color:#D4AF37;font-size:14px;line-height:1.6;text-align:center}
+.fdf-contact .lbl{color:rgba(255,255,255,.55);font-size:12px;display:block}
+.fdf-social{display:flex;gap:10px;margin-top:14px}
+.fdf-social a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(212,175,55,.3);border-radius:10px;font-weight:800;font-size:12.5px}
+.fdf-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:rgba(238,243,255,.58)}
+.fdf-cr{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px}
+@media (max-width:900px){.fdf-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fdf-grid{grid-template-columns:1fr}.fdf-in{padding:36px 16px 18px}}
+
+/* ---------- Home: credentials strip & team preview ---------- */
+.fd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.fd-stat{border:1px solid rgba(212,175,55,.28);border-radius:18px;padding:18px;background:rgba(255,255,255,.04)}
+.fd-stat b{display:block;font-size:30px;font-weight:950;color:#F1D77A;line-height:1.1;direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .fd-stat b{text-align:right}
+.fd-stat span{display:block;margin-top:6px;font-size:13.5px;line-height:1.6;color:rgba(238,243,255,.8);font-weight:650}
+.fd-teamrow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.fd-person{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;background:rgba(255,255,255,.035);text-align:center}
+.fd-ini{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:950;font-size:18px;color:#0b1322;background:linear-gradient(135deg,#F1D77A,#D4AF37,#B8962E);border:2px solid rgba(255,255,255,.18);letter-spacing:.5px}
+.fd-person b{display:block;color:#fff;font-size:14.5px;font-weight:900}
+.fd-person span{display:block;margin-top:4px;font-size:12.5px;color:rgba(238,243,255,.68);line-height:1.5}
+.fd-morelink{display:inline-flex;margin-top:16px;color:#F1D77A;font-weight:850;text-decoration:none;border:1px solid rgba(212,175,55,.35);padding:9px 14px;border-radius:12px}
+@media (max-width:980px){.fd-stats{grid-template-columns:repeat(2,1fr)}.fd-teamrow{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.fd-stats{grid-template-columns:1fr 1fr}.fd-teamrow{grid-template-columns:1fr 1fr}.fd-stat b{font-size:24px}}
+
+/* ---------- Team page profile cards ---------- */
+.fd-teamgrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fd-teamgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fd-pcard-head{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.fd-pcard-head .fd-ini{margin:0;flex:0 0 58px;background:#0b1322;color:#F1D77A;border:2px solid rgba(11,19,34,.25)}
+.fd-pcard-head h3{margin:0 0 4px}
+@media (max-width:980px){.fd-teamgrid3{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.fd-teamgrid2,.fd-teamgrid3{grid-template-columns:1fr}}
+
+/* ---------- Financial page: 3 scope cards ---------- */
+.fd-scope3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.fd-scope3{grid-template-columns:1fr}}
+
+/* Floating WhatsApp: keep clear of mobile edges */
+@media (max-width:760px){.whatsappFloat{left:auto!important;right:14px!important;bottom:16px!important;width:auto!important;padding:11px 16px!important}html[dir="rtl"] .whatsappFloat{right:auto!important;left:14px!important}}
+
+/* ---------- Homepage header: keep brand, menu and actions on one row ---------- */
+@media (min-width:981px){
+  header .wrap.nav{flex-wrap:nowrap}
+  header .wrap.nav .menu{flex-wrap:nowrap;gap:4px}
+  header .wrap.nav .menu>a,header .wrap.nav .menu .dropdown>button{padding:8px 10px;font-size:13.5px;white-space:nowrap}
+  header .wrap.nav .navRight{flex-wrap:nowrap;flex-shrink:0}
+  header .wrap.nav .navRight .btn{white-space:nowrap;font-size:13.5px;padding:9px 14px}
+  header .wrap.nav .brandText b{font-size:14px}
+  header .wrap.nav .brandText small{font-size:10px;white-space:nowrap;display:block}
+}
+@media (min-width:981px) and (max-width:1320px){
+  header .wrap.nav .brandText small{display:none}
+  header .wrap.nav .menu>a,header .wrap.nav .menu .dropdown>button{padding:8px 7px;font-size:13px}
+}
