@@ -343,3 +343,12 @@ create index if not exists idx_ticket_messages_ticket on public.ticket_messages(
 create index if not exists idx_activity_client on public.activity(client_id, created_at desc);
 
 -- Done. Sign out of the portal and sign in again so the admin role takes effect.
+
+-- ---------- 7. Hardening ----------
+-- Trigger functions run only from their triggers; nobody needs to call them through the API.
+revoke execute on function public.fd_fill_owner(), public.fd_link_client_rows(), public.fd_ticket_message(),
+  public.fd_log_activity(), public.fd_guard_access_request() from public, anon, authenticated;
+-- The helpers used by the access rules are for signed-in users only.
+revoke execute on function public.fd_can_see(uuid, uuid), public.fd_my_client_ids() from public, anon;
+grant execute on function public.fd_can_see(uuid, uuid), public.fd_my_client_ids() to authenticated;
+alter function public.is_fd_admin() set search_path = public;
