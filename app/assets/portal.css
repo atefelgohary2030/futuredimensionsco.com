@@ -288,3 +288,32 @@ html[lang=ar] .navLabel{letter-spacing:0;font-size:12px}
 html[dir=rtl] .row .body b,html[dir=rtl] .row .body span,html[dir=rtl] .card h3,html[dir=rtl] .callout,html[dir=rtl] .table td b,html[dir=rtl] .table td .hint,html[dir=rtl] .welcome h2,html[dir=rtl] .welcome p,html[dir=rtl] .pageHead h2,html[dir=rtl] .pageHead p,html[dir=rtl] .userCard .who b,html[dir=rtl] .userCard .who span,html[dir=rtl] .tItem b{text-align:right}
 html[dir=rtl] .kv b{text-align:left}
 html[dir=rtl] .msg{text-align:right}
+
+/* ---------- Gold cards (same treatment as the website) ---------- */
+.gold{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.35)!important;color:#0b1322!important;
+  background:radial-gradient(120% 120% at 12% 10%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.25) 18%,rgba(255,255,255,0) 38%),linear-gradient(135deg,#f6e7a8 0%,#d8b24a 52%,#b98b1f 100%)!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.18)}
+.gold::after{content:"";position:absolute;inset-inline-end:-30px;bottom:-40px;width:180px;height:180px;background:url(../logo.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.gold>*{position:relative;z-index:1}
+.gold h2,.gold h3,.gold b,.gold strong{color:#0b1322!important}
+.gold p,.gold span,.gold .hint,.gold .cardSub,.gold .meta div span{color:rgba(11,19,34,.72)!important}
+.gold .ic{background:rgba(11,19,34,.88)!important;color:#F1D77A!important}
+.gold .ic svg{color:#F1D77A}
+.gold .progress{background:rgba(11,19,34,.16)}
+.gold .progress span{background:#0b1322}
+.gold .step{color:rgba(11,19,34,.45)!important;border-top-color:rgba(11,19,34,.15)}
+.gold .step.done{color:rgba(11,19,34,.7)!important;border-top-color:rgba(11,19,34,.45)}
+.gold .step.current{color:#0b1322!important;border-top-color:#0b1322}
+.gold .callout{background:rgba(255,255,255,.28);border-color:rgba(11,19,34,.28);color:#0b1322}
+.gold .callout b{color:#0b1322!important}
+.gold .badge{background:rgba(11,19,34,.9)!important;border-color:transparent!important}
+.gold .badge.green{color:#7be8b4!important}.gold .badge.amber{color:#ffd27d!important}.gold .badge.red{color:#ff9aa1!important}.gold .badge.blue{color:#9cc3ff!important}.gold .badge.gold,.gold .badge.plain{color:#F1D77A!important}
+.gold .btn{background:#0b1322;color:#F1D77A;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.gold .btn.ghost{background:rgba(255,255,255,.3);color:#0b1322;border-color:rgba(11,19,34,.3)}
+.gold .btn.quiet{background:none;color:#0b1322;box-shadow:none}
+.gold .btn.danger{background:rgba(160,30,40,.12);color:#7a1018;border-color:rgba(122,16,24,.35)}
+.gold .row{border-bottom-color:rgba(11,19,34,.14)}
+.gold .row.clickable:hover{background:rgba(255,255,255,.2)}
+.gold .ltr{color:inherit}
+.kpi.gold.clickable:hover{filter:brightness(1.04)}
+.sum.gold b{font-size:22px}

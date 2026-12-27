@@ -502,7 +502,7 @@
 
   // ---- dashboard
   PAGES.dashboard = (admin) => admin ? adminDashboard() : clientDashboard();
-  function kpi(icon, value, label, goTo) { return `<div class="card kpi ${goTo ? 'clickable' : ''}" ${goTo ? `data-go="${goTo}"` : ''}><div class="ic">${ic(icon)}</div><div><b>${esc(value)}</b><span>${esc(label)}</span></div></div>`; }
+  function kpi(icon, value, label, goTo) { return `<div class="card kpi gold ${goTo ? 'clickable' : ''}" ${goTo ? `data-go="${goTo}"` : ''}><div class="ic">${ic(icon)}</div><div><b>${esc(value)}</b><span>${esc(label)}</span></div></div>`; }
   function clientDashboard() {
     const d = state.data; const c = myClient(); const first = (state.user?.user_metadata?.name || c?.contact_name || '').split(' ')[0];
     const active = d.projects.filter((p) => !['completed'].includes(p.status));
@@ -512,7 +512,7 @@
     const nextMeeting = d.meetings.filter((m) => m.status === 'scheduled' && new Date(m.meeting_date) > new Date()).sort((a, b) => new Date(a.meeting_date) - new Date(b.meeting_date))[0];
     const hasAny = ['projects', 'documents', 'invoices', 'tickets', 'meetings'].some((k) => d[k].length);
     onPage(bindDashActions);
-    return `<div class="welcome"><div><h2>${t('hello')}${first ? (AR() ? '، ' : ', ') + esc(first) : ''}</h2><p>${c?.name ? esc(c.name) + ' · ' : ''}${t('dashSub')}</p></div>
+    return `<div class="welcome gold"><div><h2>${t('hello')}${first ? (AR() ? '، ' : ', ') + esc(first) : ''}</h2><p>${c?.name ? esc(c.name) + ' · ' : ''}${t('dashSub')}</p></div>
         <div class="actions"><button class="btn sm" data-act="ticket">${ic('plus', 'sm')} ${t('newTicket')}</button><button class="btn ghost sm" data-act="meeting">${ic('calendar', 'sm')} ${t('requestMeeting')}</button></div></div>
       ${hasAny ? '' : `<div class="card" style="margin-bottom:16px">${emptyBox('check', t('welcomeNew'), t('welcomeNewSub'))}</div>`}
       <div class="grid g4 kpis" style="margin-bottom:16px">${kpi('projects', active.length, t('activeProjects'), 'projects')}${kpi('docs', review, t('docsReview'), 'documents')}${kpi('support', open, t('openTickets'), 'support')}${kpi('invoice', due.length, t('dueInvoices'), 'invoices')}</div>
@@ -542,7 +542,7 @@
     const meetReq = d.meetings.filter((m) => m.status === 'pending');
     const unpaid = d.invoices.filter((x) => ['unpaid', 'overdue'].includes(x.status));
     const no2fa = !state.factors.length;
-    return `<div class="welcome"><div><h2>${t('hello')}</h2><p>${t('adminDashSub')}</p></div><div class="actions"><button class="btn sm" data-go="clients">${ic('users', 'sm')} ${t('clients')}</button></div></div>
+    return `<div class="welcome gold"><div><h2>${t('hello')}</h2><p>${t('adminDashSub')}</p></div><div class="actions"><button class="btn sm" data-go="clients">${ic('users', 'sm')} ${t('clients')}</button></div></div>
       ${no2fa ? `<div class="notice" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>${ic('shield', 'sm')} ${t('adminTip2fa')}</span><button class="btn sm" data-go="account">${t('enable')}</button></div>` : ''}
       <div class="grid g4 kpis" style="margin-bottom:16px">${kpi('inbox', pending.length, t('pendingRequests'), 'requests')}${kpi('support', openT.length, t('openTickets'), 'support')}${kpi('calendar', meetReq.length, t('meetingRequests'), 'meetings')}${kpi('users', d.clients.length, t('totalClients'), 'clients')}</div>
       <div class="grid g2">
@@ -568,7 +568,7 @@
   };
   function projectCard(p, admin) {
     const prog = Math.max(0, Math.min(100, +p.progress || 0)); const si = STAGES.indexOf(p.stage || 'diagnose');
-    return `<div class="card"><div class="cardHead"><div style="min-width:0"><h3>${esc(nameOf(p))}</h3>${admin ? `<span class="hint">${esc(clientName(p))}</span>` : ''}</div>${badge(p.status)}</div>
+    return `<div class="card gold"><div class="cardHead"><div style="min-width:0"><h3>${esc(nameOf(p))}</h3>${admin ? `<span class="hint">${esc(clientName(p))}</span>` : ''}</div>${badge(p.status)}</div>
       <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span class="hint">${t('progress')}</span><b class="ltr">${prog}%</b></div><div class="progress"><span style="width:${prog}%"></span></div>
       <div class="stepper">${STAGES.map((s, i) => `<div class="step ${i < si ? 'done' : i === si ? 'current' : ''}">${t(s)}</div>`).join('')}</div>
       <div class="meta"><div><span>${t('owner')}</span><b>${esc(p.owner || '—')}</b></div><div><span>${t('updated')}</span><b>${fmtDate(p.updated_at || p.created_at)}</b></div></div>
@@ -707,7 +707,7 @@
     bindClientFilter();
     const actions = admin ? `${clientFilter()}<button class="btn sm" id="addInvoice">${ic('plus', 'sm')} ${t('addInvoice')}</button>` : `<button class="btn ghost sm" id="askFinance">${ic('phone', 'sm')} ${t('askFinance')}</button>`;
     return head(t('invoices'), t('invoicesSub'), actions)
-      + `<div class="sumRow"><div class="sum"><span>${t('outstanding')}</span><b>${show(totals)}</b></div><div class="sum"><span>${t('paidTotal')}</span><b>${show(paid)}</b></div></div>`
+      + `<div class="sumRow"><div class="sum gold"><span>${t('outstanding')}</span><b>${show(totals)}</b></div><div class="sum gold"><span>${t('paidTotal')}</span><b>${show(paid)}</b></div></div>`
       + `<div class="card">${rows.length ? `<div class="tableWrap"><table class="table resp"><thead><tr><th>${t('invoiceNo')}</th>${admin ? `<th>${t('client')}</th>` : ''}<th>${t('amount')}</th><th>${t('dueDate')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${rows.map((x) => `<tr>
         <td class="main"><b class="ltr">${esc(x.invoice_no || '—')}</b><div class="hint">${esc(nameOf(x))}</div></td>${admin ? `<td data-l="${esc(t('client'))}">${esc(clientName(x))}</td>` : ''}
         <td data-l="${esc(t('amount'))}"><b class="ltr">${fmtMoney(x.amount, x.currency)}</b></td><td data-l="${esc(t('dueDate'))}">${fmtDate(x.due_date)}</td><td data-l="${esc(t('status'))}">${badge(x.status)}</td>
@@ -886,7 +886,7 @@
   ];
   PAGES.resources = () => {
     onPage(() => $$('[data-res]').forEach((b) => b.addEventListener('click', () => openResource(b.dataset.res))));
-    return head(t('resources'), t('resourcesSub')) + `<div class="grid g3">${LIB.map((r) => { const L = AR() ? r.ar : r.en; return `<div class="card resource"><div class="ic">${ic(r.icon)}</div><h3>${esc(L[0])}</h3><p>${esc(L[1])}</p><button class="btn ghost sm" data-res="${r.id}">${t('open')}</button></div>`; }).join('')}</div>`;
+    return head(t('resources'), t('resourcesSub')) + `<div class="grid g3">${LIB.map((r) => { const L = AR() ? r.ar : r.en; return `<div class="card resource gold"><div class="ic">${ic(r.icon)}</div><h3>${esc(L[0])}</h3><p>${esc(L[1])}</p><button class="btn ghost sm" data-res="${r.id}">${t('open')}</button></div>`; }).join('')}</div>`;
   };
   function openResource(id) {
     const r = LIB.find((x) => x.id === id); const L = AR() ? r.ar : r.en;
@@ -966,7 +966,7 @@
       $$('[data-reject]').forEach((b) => b.addEventListener('click', async () => { try { await adminFn('reject_request', { request_id: b.dataset.reject }); toast(t('saved')); refresh(); } catch (x) { toast(errMsg(x), 'err'); } }));
     });
     return head(t('requests'), AR() ? 'راجع طلبات الشركات واعتمد المناسب منها لإرسال دعوة دخول.' : 'Review company requests and approve them to send a sign-in invitation.')
-      + (rows.length ? `<div class="grid g2">${rows.map((r) => `<div class="card"><div class="cardHead"><div><h3>${esc(r.company)}</h3><span class="hint">${esc(r.contact_name)} · <span class="ltr">${esc(r.email)}</span></span></div>${badge(r.status || 'pending', r.status === 'pending' || !r.status ? t('s_new') : null)}</div>
+      + (rows.length ? `<div class="grid g2">${rows.map((r) => `<div class="card gold"><div class="cardHead"><div><h3>${esc(r.company)}</h3><span class="hint">${esc(r.contact_name)} · <span class="ltr">${esc(r.email)}</span></span></div>${badge(r.status || 'pending', r.status === 'pending' || !r.status ? t('s_new') : null)}</div>
           <div class="meta"><div><span>${t('service')}</span><b>${esc(r.service || '—')}</b></div><div><span>${t('phone')}</span><b class="ltr">${esc(r.phone || '—')}</b></div><div><span>${t('date')}</span><b>${fmtDate(r.created_at)}</b></div></div>
           ${r.message ? `<div class="callout">${esc(r.message)}</div>` : ''}
           ${(r.status || 'pending') === 'pending' ? `<div class="actions" style="margin-top:14px"><button class="btn sm" data-activate="${esc(r.id)}">${ic('check', 'sm')} ${t('activate')}</button><button class="btn danger sm" data-reject="${esc(r.id)}">${t('reject')}</button></div>` : ''}</div>`).join('')}</div>` : `<div class="card">${emptyBox('inbox', t('nothing'))}</div>`);
