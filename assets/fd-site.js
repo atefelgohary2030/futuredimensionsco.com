@@ -1,6 +1,6 @@
 /* Future Dimensions — shared site behaviour
-   - Language switch: every language button saves the choice and reloads,
-     so each page renders fully in one language (no half-translated states).
+   - Language switch: English pages live at the site root and Arabic pages under /ar/;
+     the language buttons move between the two versions of the same page.
    - Mobile menu, active link, services dropdown on touch, current year. */
 (function () {
   function getLang() {
@@ -14,8 +14,10 @@
     if (!b) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    setLang(getLang() === 'ar' ? 'en' : 'ar');
-    location.reload();
+    var isAr = /\/ar\//.test(location.pathname);
+    var file = location.pathname.split('/').pop() || 'index.html';
+    setLang(isAr ? 'en' : 'ar');
+    location.href = (isAr ? '../' : 'ar/') + file + location.hash;
   }, true);
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
