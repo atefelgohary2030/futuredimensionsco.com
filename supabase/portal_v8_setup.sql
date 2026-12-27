@@ -66,6 +66,43 @@ alter table public.meetings  add column if not exists location text;
 alter table public.meetings  add column if not exists duration_min int default 60;
 alter table public.clients   add column if not exists user_id uuid references auth.users(id) on delete set null;
 
+-- Columns the V8 portal reads and writes (older databases were created without them)
+alter table public.documents add column if not exists status text default 'under_review';
+alter table public.invoices  add column if not exists invoice_no text;
+alter table public.invoices  add column if not exists name_ar text;
+alter table public.invoices  add column if not exists name_en text;
+alter table public.invoices  add column if not exists currency text default 'EGP';
+alter table public.invoices  add column if not exists due_date date;
+alter table public.tickets   add column if not exists title_ar text;
+alter table public.tickets   add column if not exists title_en text;
+alter table public.tickets   add column if not exists priority text default 'medium';
+alter table public.tickets   add column if not exists updated_at timestamptz default now();
+alter table public.meetings  add column if not exists title_ar text;
+alter table public.meetings  add column if not exists title_en text;
+alter table public.meetings  add column if not exists description text;
+
+-- Older databases: allow rows added by the team before the client account is activated,
+-- and keep the meeting time inside meeting_date.
+do $$ declare r record; begin
+  for r in select table_name, column_name from information_schema.columns
+           where table_schema = 'public' and is_nullable = 'NO' and (
+             (table_name in ('documents','invoices','tickets','meetings') and column_name = 'user_id') or
+             (table_name = 'tickets' and column_name in ('subject_en','subject_ar')) or
+             (table_name = 'meetings' and column_name = 'title'))
+  loop execute format('alter table public.%I alter column %I drop not null', r.table_name, r.column_name); end loop;
+  if exists (select 1 from information_schema.columns where table_schema='public' and table_name='meetings'
+             and column_name='meeting_date' and data_type='date') then
+    if exists (select 1 from information_schema.columns where table_schema='public' and table_name='meetings' and column_name='meeting_time') then
+      execute 'alter table public.meetings alter column meeting_date type timestamptz using (meeting_date + coalesce(meeting_time, time ''10:00'')) at time zone ''Africa/Cairo''';
+    else
+      execute 'alter table public.meetings alter column meeting_date type timestamptz using meeting_date::timestamptz';
+    end if;
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public' and table_name='tickets' and column_name='subject_en') then
+    execute 'update public.tickets set title_en = subject_en, title_ar = subject_ar where title_en is null and title_ar is null';
+  end if;
+end $$;
+
 -- Support conversation (replies on tickets)
 create table if not exists public.ticket_messages (
   id uuid primary key default gen_random_uuid(),

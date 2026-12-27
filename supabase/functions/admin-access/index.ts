@@ -3,7 +3,7 @@
 // Required secrets:
 // SUPABASE_URL
 // SUPABASE_SERVICE_ROLE_KEY
-// ADMIN_EMAILS=info@futuredimensionsco.com   (optional; admins are normally identified by app_metadata.role = 'admin')
+// Admins: users with app_metadata.role = admin, plus info@futuredimensionsco.com (ADMIN_EMAILS is no longer read)
 // PORTAL_REDIRECT_URL=https://www.futuredimensionsco.com/app/
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -32,7 +32,8 @@ function normalizeEmail(email: string) {
 }
 
 function adminEmails() {
-  return (Deno.env.get('ADMIN_EMAILS') || 'info@futuredimensionsco.com')
+  // Fixed on purpose: an older ADMIN_EMAILS secret may still list personal emails.
+  return 'info@futuredimensionsco.com'
     .split(',')
     .map((x) => normalizeEmail(x))
     .filter(Boolean);
