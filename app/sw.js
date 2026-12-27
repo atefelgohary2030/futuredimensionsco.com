@@ -1,29 +1,17 @@
-const CACHE_NAME = 'fd-client-portal-v4007';
-const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest', './logo.png', './android-chrome-192x192.png', './android-chrome-512x512.png', './apple-touch-icon.png'
-];
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+// Future Dimensions Client Portal — service worker (V8)
+// App files are cached for fast start-up; data from Supabase is never cached.
+const CACHE = 'fd-portal-v8';
+const SHELL = ['./', './index.html', './assets/portal.css?v=8', './assets/portal.js?v=8', './vendor/supabase-2.121.0.js', './logo.png', './manifest.webmanifest', './android-chrome-192x192.png'];
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); });
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  const url = new URL(req.url);
-  if (req.method !== 'GET') return;
-  if (url.origin !== location.origin) {
-    event.respondWith(fetch(req).catch(() => caches.match(req)));
+self.addEventListener('fetch', (e) => {
+  const req = e.request; const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;           // Supabase & other origins: straight to network
+  if (req.mode === 'navigate') {                                                  // pages: network first, offline fallback
+    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./index.html', copy)); return res; }).catch(() => caches.match('./index.html')));
     return;
   }
-  if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).then(res => {
-      const copy = res.clone(); caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy)); return res;
-    }).catch(() => caches.match('./index.html')));
-    return;
-  }
-  event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(res => {
-    const copy = res.clone(); caches.open(CACHE_NAME).then(cache => cache.put(req, copy)); return res;
-  }).catch(() => cached)));
+  e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));
 });
