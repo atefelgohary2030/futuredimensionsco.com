@@ -111,7 +111,7 @@ create or replace function public.fd_fill_owner()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if new.client_id is null and not public.is_fd_admin() then
-    select id into new.client_id from public.fd_my_client_ids() limit 1;
+    select c into new.client_id from public.fd_my_client_ids() as c limit 1;
   end if;
   if new.user_id is null and new.client_id is not null then
     select user_id into new.user_id from public.clients where id = new.client_id;
