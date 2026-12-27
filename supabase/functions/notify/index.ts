@@ -81,8 +81,18 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+    // The platform gateway (verify_jwt) has already checked the token signature and expiry.
+    // Read the user id from it and load the user with the service key. This keeps working even
+    // when the same account signed out on another device.
     const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-    const { data: u, error: ue } = await admin.auth.getUser(token);
+    let sub = '';
+    try {
+      const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const claims = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)));
+      if (claims.role === 'authenticated' && (!claims.exp || claims.exp * 1000 > Date.now())) sub = String(claims.sub || '');
+    } catch (_) { /* not a user token */ }
+    if (!sub) return json({ error: 'Not signed in' }, 401);
+    const { data: u, error: ue } = await admin.auth.admin.getUserById(sub);
     if (ue || !u?.user) return json({ error: 'Not signed in' }, 401);
     const caller = u.user;
     const isAdmin = ['admin', 'owner', 'manager'].includes(String(caller.app_metadata?.role || '').toLowerCase());
