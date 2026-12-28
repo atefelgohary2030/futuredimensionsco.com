@@ -87,7 +87,7 @@
 
   // ---------------------------------------------------------------- texts
   const TX = {
-    brand: ['شركة أبعاد المستقبل', 'FUTURE DIMENSIONS'], brandSub: ['للاستشارات وحلول الأعمال', 'Consulting & Business Solutions'],
+    brand: ['شركة أبعاد المستقبل', 'Future Dimensions'], brandSub: ['للاستشارات وحلول الأعمال', 'for Consulting & Business Solutions'],
     portal: ['بوابة العملاء', 'Client Portal'],
     authTitle1: ['مساحة عمل', 'Your secure'], authTitle2: ['آمنة لمشروعك', 'project workspace'],
     authLead: ['تابع مشاريعك، وتبادل المستندات، وراجع الفواتير، وتواصل مع فريقنا من مكان واحد.', 'Follow your projects, exchange documents, review invoices and reach our team, all in one place.'],
@@ -335,7 +335,7 @@
       </aside>
       <main class="authMain">
         <div class="authTopRight"><button class="btn ghost sm" data-lang>${ic('globe', 'sm')} ${AR() ? 'English' : 'العربية'}</button></div>
-        <div class="authCard"><div class="authMobileLogo"><img src="logo.png" alt="Future Dimensions"></div>${card}</div>
+        <div class="authCard"><div class="authMobileLogo"><img src="logo.png" alt="Future Dimensions"><b>${t('brand')}</b><small>${t('brandSub')}</small></div>${card}</div>
       </main></div><div class="toasts" id="toasts"></div>`;
   }
   function authCard() {
@@ -456,7 +456,7 @@
         <div class="userCard"><div class="avatar">${esc(initials(name))}</div><div class="who"><b>${esc(name)}</b><span>${esc(sub)}</span></div><button class="iconBtn" data-signout title="${esc(t('signOut'))}" aria-label="${esc(t('signOut'))}">${ic('logout', 'sm')}</button></div>
       </aside>
       <div class="main">
-        <header class="top"><img class="topLogo" src="logo.png" alt=""><div class="topTitle"><div class="crumb">${t('portal')}</div><h1>${esc(t(titleKey))}</h1></div>
+        <header class="top"><img class="topLogo" src="logo.png" alt=""><div class="topTitle"><div class="topBrand">${t('brand')}</div><div class="crumb">${t('portal')}</div><h1>${esc(t(titleKey))}</h1></div>
           <div class="topActions"><button class="iconBtn" data-refresh title="${esc(t('refresh'))}" aria-label="${esc(t('refresh'))}">${ic('refresh', 'sm')}</button><button class="btn ghost sm" data-lang>${AR() ? 'EN' : 'ع'}</button></div></header>
         ${state.online ? '' : `<div class="offline">${t('offline')}</div>`}
         <section class="content" id="page">${page()}</section>
@@ -512,7 +512,7 @@
     const nextMeeting = d.meetings.filter((m) => m.status === 'scheduled' && new Date(m.meeting_date) > new Date()).sort((a, b) => new Date(a.meeting_date) - new Date(b.meeting_date))[0];
     const hasAny = ['projects', 'documents', 'invoices', 'tickets', 'meetings'].some((k) => d[k].length);
     onPage(bindDashActions);
-    return `<div class="welcome gold"><div><h2>${t('hello')}${first ? (AR() ? '، ' : ', ') + esc(first) : ''}</h2><p>${c?.name ? esc(c.name) + ' · ' : ''}${t('dashSub')}</p></div>
+    return `<div class="welcome gold"><div><h2>${t('hello')}${first ? (AR() ? '، ' : ', ') + esc(first) : ''}</h2><p>${c?.name ? '<bdi>' + esc(c.name) + '</bdi> · ' : ''}${t('dashSub')}</p></div>
         <div class="actions"><button class="btn sm" data-act="ticket">${ic('plus', 'sm')} ${t('newTicket')}</button><button class="btn ghost sm" data-act="meeting">${ic('calendar', 'sm')} ${t('requestMeeting')}</button></div></div>
       ${hasAny ? '' : `<div class="card" style="margin-bottom:16px">${emptyBox('check', t('welcomeNew'), t('welcomeNewSub'))}</div>`}
       <div class="grid g4 kpis" style="margin-bottom:16px">${kpi('projects', active.length, t('activeProjects'), 'projects')}${kpi('docs', review, t('docsReview'), 'documents')}${kpi('support', open, t('openTickets'), 'support')}${kpi('invoice', due.length, t('dueInvoices'), 'invoices')}</div>

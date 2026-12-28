@@ -1,7 +1,7 @@
 // Future Dimensions Client Portal — service worker (V8)
 // App files are cached for fast start-up; data from Supabase is never cached.
-const CACHE = 'fd-portal-v8-2';
-const SHELL = ['./', './index.html', './assets/portal.css?v=8.2', './assets/portal.js?v=8.2', './vendor/supabase-2.121.0.js', './logo.png', './manifest.webmanifest', './android-chrome-192x192.png'];
+const CACHE = 'fd-portal-v8-3';
+const SHELL = ['./', './index.html', './assets/portal.css?v=8.3', './assets/portal.js?v=8.3', './vendor/supabase-2.121.0.js', './logo.png', './manifest.webmanifest', './android-chrome-192x192.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
