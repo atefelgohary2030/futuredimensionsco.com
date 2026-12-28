@@ -1034,7 +1034,18 @@
 
   (async function boot() {
     readHash(); render();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      }).catch(() => {});
+      // A newer version took over: reload once so the screen shows it (not on first install, not while a form is open).
+      const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded || !hadController || document.querySelector('.overlay, .sheet')) return;
+        reloaded = true; location.reload();
+      });
+    }
     const ok = await initSupabase().catch(() => false);
     if (ok && state.session) { await checkMfa(); if (!state.mfa && !state.passMode) await loadData(); }
     state.loading = false; render();
