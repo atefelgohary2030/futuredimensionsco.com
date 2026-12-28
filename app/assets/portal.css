@@ -322,3 +322,16 @@ html[dir=rtl] .msg{text-align:right}
 .gold .ltr{color:inherit}
 .kpi.gold.clickable:hover{filter:brightness(1.04)}
 .sum.gold b{font-size:22px}
+
+/* ---------- phones: keep content clear of the status bar, notch and home bar ---------- */
+:root{--sat:env(safe-area-inset-top,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html,body{overscroll-behavior-y:none}
+.auth,.shell{min-height:100dvh}
+.authTopRight{top:calc(22px + var(--sat))}
+@media (max-width:900px){
+  .top{height:calc(60px + var(--sat));padding-top:var(--sat);padding-left:calc(14px + var(--sal));padding-right:calc(14px + var(--sar));background:rgba(11,19,34,.96)}
+  .authTopRight{top:calc(14px + var(--sat));inset-inline-end:16px}
+  .authMain{min-height:100dvh;padding-top:calc(78px + var(--sat))}
+  .content{padding-left:calc(14px + var(--sal));padding-right:calc(14px + var(--sar))}
+  .modal{max-height:calc(100dvh - var(--sat) - 12px)}
+}
